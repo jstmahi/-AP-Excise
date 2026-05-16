@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Excise Case Generator | YSR Kadapa Police</title>
+  <meta name="description" content="Automate generation of AP Excise Act Police Case Diary & Charge Sheet documents" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-wrapper">
+
+    <!-- ── SIDEBAR ─────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon"><i class="fas fa-scale-balanced"></i></div>
+          <div class="brand-text">
+            <span class="brand-title">AP Excise</span>
+            <span class="brand-sub">Case Generator</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-label-group">Pages</span>
+        <div class="nav-item active" data-tab="tab-page1">
+          <i class="fas fa-folder-open nav-icon"></i><span>Page 1: General Info</span>
+        </div>
+        <div class="nav-item" data-tab="tab-page2">
+          <i class="fas fa-box-open nav-icon"></i><span>Page 2: Seizures & Lab</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>AP Police · YSR Kadapa</span>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ─────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="burger" id="burgerBtn"><i class="fas fa-bars"></i></button>
+          <h1 class="page-title" id="pageTitle">Case Identification</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="btnAutoCorrect" title="Auto-correct text fields">
+            <i class="fas fa-spell-check"></i> Auto-Correct
+          </button>
+          <button class="btn btn-secondary" id="btnPreview">
+            <i class="fas fa-eye"></i> Preview
+          </button>
+          <button class="btn btn-primary" id="btnDownload">
+            <i class="fas fa-download"></i> Download .docx
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab panels -->
+      <div class="tab-container">
+
+        <!-- ── PAGE 1 : General Info ─────────────────── -->
+        <section class="tab-panel active" id="tab-page1">
+          <div class="section-heading"><i class="fas fa-folder-open"></i> Case Identification</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="psName">Police Station</label>
+              <select id="psName">
+                <option value="Badvel Rural PS">Badvel Rural PS</option>
+                <option value="Badvel U/G PS">Badvel U/G PS</option>
+                <option value="Atlur PS">Atlur PS</option>
+                <option value="B. Kodur PS">B. Kodur PS</option>
+                <option value="__custom__">Custom…</option>
+              </select>
+            </div>
+            <div class="form-group" id="customPsGroup" style="display:none">
+              <label for="psNameCustom">Custom PS Name</label>
+              <input type="text" id="psNameCustom" placeholder="Enter PS name" />
+            </div>
+
+            <div class="form-group">
+              <label for="dist">District</label>
+              <input type="text" id="dist" value="YSR Kadapa" />
+            </div>
+
+            <div class="form-group">
+              <label for="firYear">Year</label>
+              <select id="firYear">
+                <option>2025</option>
+                <option selected>2026</option>
+                <option>2027</option>
+                <option>2028</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="firNo">FIR / Crime Number</label>
+              <input type="text" id="firNo" placeholder="e.g. 165" />
+            </div>
+
+            <div class="form-group">
+              <label for="firDate">Date of FIR</label>
+              <input type="date" id="firDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="gdVol">GD Reference Vol.</label>
+              <input type="text" id="gdVol" placeholder="e.g. III" />
+            </div>
+
+            <div class="form-group">
+              <label for="gdTime">GD Entry Time</label>
+              <input type="time" id="gdTime" />
+            </div>
+
+
+            <div class="form-group">
+              <label for="courtName">Court Name</label>
+              <input type="text" id="courtName" value="Additional Junior Civil Judge, Badvel" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="templateFile">DOCX Template File <span style="color:var(--gold)">(Required)</span></label>
+              <input type="file" accept=".docx" id="templateFile" />
+            </div>
+          </div>
+        </section>
+
+          <!-- Incident & Place -->
+          <div class="section-heading" style="margin-top: 32px;"><i class="fas fa-map-pin"></i> Incident &amp; Place of Occurrence</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="occDate">Date & Time of Occurrence</label>
+              <input type="datetime-local" id="occDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="infoDate">Date & Time Info Received at PS</label>
+              <input type="datetime-local" id="infoDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="infoType">Type of Information</label>
+              <select id="infoType">
+                <option value="Written - Police Proceedings">Written – Police Proceedings</option>
+                <option value="Oral">Oral</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="beatNo">Beat No.</label>
+              <input type="text" id="beatNo" placeholder="e.g. 4 or -" value="-" />
+            </div>
+
+            <div class="form-group">
+              <label for="directionDist">Direction &amp; Distance from PS</label>
+              <input type="text" id="directionDist" placeholder="e.g. 8 km South-East" />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="placeAddress" style="display:flex; justify-content:space-between; align-items:center;">
+                Full Address of Place of Occurrence
+                <button type="button" class="btn btn-ghost btn-sm mic-btn" title="Click to dictate"><i class="fas fa-microphone"></i></button>
+              </label>
+              <textarea id="placeAddress" rows="3"
+                placeholder="e.g. In front of Bathalapalli Srinivasulu petty shop at Brahmanapalli village of Gopavaram Mandal, YSR Kadapa district."></textarea>
+            </div>
+          </div>
+        </section>
+
+          <!-- IO & Staff -->
+          <div class="section-heading" style="margin-top: 32px;"><i class="fas fa-user-shield"></i> Investigation Officer &amp; Supporting Staff</div>
+
+          <div class="subsection-title">Investigating Officer (LW-4 / Complainant)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ioName">IO Full Name</label>
+              <input type="text" id="ioName" placeholder="e.g. K. Srikanth" />
+            </div>
+            <div class="form-group">
+              <label for="ioDesig">Designation</label>
+              <input type="text" id="ioDesig" value="Sub-Inspector of Police" />
+            </div>
+            <div class="form-group">
+              <label for="ioNo">Badge/Service No.</label>
+              <input type="text" id="ioNo" placeholder="e.g. 3268" />
+            </div>
+            <div class="form-group">
+              <label for="ioPS">IO's Police Station</label>
+              <input type="text" id="ioPS" placeholder="Same as case PS" />
+            </div>
+          </div>
+
+          <div class="subsection-title" style="margin-top:24px">Supporting Staff</div>
+          <div id="staffListContainer"></div>
+          <button class="btn btn-ghost btn-sm" id="btnAddStaff">
+            <i class="fas fa-plus"></i> Add Staff Member
+          </button>
+        </section>
+
+          <!-- Accused Details -->
+          <div class="section-heading" style="margin-top: 32px;"><i class="fas fa-user-lock"></i> Accused Details</div>
+          
+          <div id="accusedListContainer"></div>
+          <button class="btn btn-ghost btn-sm" id="btnAddAccused">
+            <i class="fas fa-plus"></i> Add Accused Person
+          </button>
+        </section>
+
+        <!-- ── PAGE 2 : Seizures & Lab ────────────────────────────────── -->
+        <section class="tab-panel" id="tab-page2">
+          <div class="section-heading"><i class="fas fa-box-open"></i> Seized Property</div>
+
+          <div id="seizureList"></div>
+          <button class="btn btn-ghost btn-sm" id="btnAddSeizure">
+            <i class="fas fa-plus"></i> Add Seized Item
+          </button>
+
+          <div class="form-grid" style="margin-top:28px">
+            <div class="form-group">
+              <label for="delayReason">Reason for Delay in Reporting</label>
+              <input type="text" id="delayReason" value="No delay" />
+            </div>
+            <div class="form-group">
+              <label for="firContent">FIR Content Note</label>
+              <input type="text" id="firContent" value="An original police proceedings is herewith enclosed." />
+            </div>
+            <div class="form-group">
+              <label for="arrestDate">Date of Arrest</label>
+              <input type="date" id="arrestDate" />
+            </div>
+            <div class="form-group">
+              <label for="bailDate">Date Released on Bail</label>
+              <input type="date" id="bailDate" />
+            </div>
+          </div>
+          
+          <!-- REL & Confiscation -->
+          <div class="section-heading" style="margin-top: 32px;"><i class="fas fa-flask"></i> REL Analysis &amp; Confiscation</div>
+          
+          <div class="subsection-title">REL (Regional Excise Laboratory)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="relSentDate">Date Sample Sent to REL</label>
+              <input type="date" id="relSentDate" />
+            </div>
+            <div class="form-group">
+              <label for="relLocation">REL Location</label>
+              <input type="text" id="relLocation" value="Kurnool" />
+            </div>
+            <div class="form-group">
+              <label for="relRecvDate">Date REL Report Received</label>
+              <input type="date" id="relRecvDate" />
+            </div>
+            <div class="form-group">
+              <label for="relReportNo">CE Report Number</label>
+              <input type="text" id="relReportNo" placeholder="e.g. 1071/2025" />
+            </div>
+            <div class="form-group">
+              <label for="relReportDate">CE Report Date</label>
+              <input type="date" id="relReportDate" />
+            </div>
+            <div class="form-group">
+              <label for="relFindings">Lab Findings</label>
+              <input type="text" id="relFindings" value="Samples are Indian Liquor" />
+            </div>
+          </div>
+
+          <div class="subsection-title" style="margin-top:24px">Confiscation</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="confPropDate">Date Proposal Submitted to DC</label>
+              <input type="date" id="confPropDate" />
+            </div>
+            <div class="form-group">
+              <label for="confRecvDate">Date Confiscation Proceedings Received</label>
+              <input type="date" id="confRecvDate" />
+            </div>
+            <div class="form-group">
+              <label for="dcName">DC (Confiscating Authority) Name</label>
+              <input type="text" id="dcName" placeholder="e.g. M. Jaya Raju" />
+            </div>
+            <div class="form-group">
+              <label for="dcRcNo">RC Number</label>
+              <input type="text" id="dcRcNo" placeholder="e.g. B/163/BDV-R/2025" />
+            </div>
+            <div class="form-group">
+              <label for="confOrderDate">Confiscation Order Date</label>
+              <input type="date" id="confOrderDate" />
+            </div>
+            <div class="form-group">
+              <label for="chargeSheetDate">Date Charge Sheet Filed</label>
+              <input type="date" id="chargeSheetDate" />
+            </div>
+          </div>
+          <!-- Enclosures -->
+          <div class="section-heading" style="margin-top: 32px;"><i class="fas fa-paperclip"></i> Enclosures &amp; Uploads</div>
+          <p class="hint-text">Uploaded files will be referenced as enclosures in the generated document.</p>
+
+          <div class="upload-grid">
+            <div class="upload-card" id="uploadFIR">
+              <i class="fas fa-file-alt upload-icon"></i>
+              <div class="upload-label">FIR Copy</div>
+              <div class="upload-hint">PDF / JPG / PNG / DOCX</div>
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" id="fileFIR" hidden />
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('fileFIR').click()">
+                <i class="fas fa-upload"></i> Choose File
+              </button>
+              <div class="upload-filename" id="nameFIR">No file selected</div>
+            </div>
+
+            <div class="upload-card" id="uploadREL">
+              <i class="fas fa-flask upload-icon"></i>
+              <div class="upload-label">REL Report</div>
+              <div class="upload-hint">PDF / JPG / PNG / DOCX</div>
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" id="fileREL" hidden />
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('fileREL').click()">
+                <i class="fas fa-upload"></i> Choose File
+              </button>
+              <div class="upload-filename" id="nameREL">No file selected</div>
+            </div>
+
+            <div class="upload-card" id="uploadConf">
+              <i class="fas fa-stamp upload-icon"></i>
+              <div class="upload-label">Confiscation Proceedings</div>
+              <div class="upload-hint">PDF / JPG / PNG / DOCX</div>
+              <input type="file" accept=".pdf,.jpg,.jpeg,.png,.docx" id="fileConf" hidden />
+              <button class="btn btn-ghost btn-sm" onclick="document.getElementById('fileConf').click()">
+                <i class="fas fa-upload"></i> Choose File
+              </button>
+              <div class="upload-filename" id="nameConf">No file selected</div>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /tab-container -->
+    </main><!-- /main-content -->
+  </div><!-- /app-wrapper -->
+
+  <!-- ── PREVIEW MODAL ─────────────────────────────────────── -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2><i class="fas fa-eye"></i> Document Preview</h2>
+        <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="previewContent"></div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCloseBtn">Close</button>
+        <button class="btn btn-primary" id="modalDownload">
+          <i class="fas fa-download"></i> Download .docx
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ─────────────────────────────────────────────── -->
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <!-- Scripts -->
+  <script src="pizzip.js"></script>
+  <script src="pizzip-utils.js"></script>
+  <script src="docxtemplater.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="docgen.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
